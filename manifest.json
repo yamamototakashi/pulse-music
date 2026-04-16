@@ -1,0 +1,24 @@
+{
+  "name": "pulse — experimental sound system",
+  "short_name": "pulse",
+  "description": "Data-driven experimental sound generation system — perceptual apparatus",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0a0a0a",
+  "theme_color": "#0a0a0a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxOTIgMTkyIj48cmVjdCB3aWR0aD0iMTkyIiBoZWlnaHQ9IjE5MiIgZmlsbD0iIzBhMGEwYSIvPjxyZWN0IHg9IjMwIiB5PSI4MCIgd2lkdGg9IjIiIGhlaWdodD0iMzIiIGZpbGw9IiM2NjYiLz48cmVjdCB4PSI0MCIgeT0iNjgiIHdpZHRoPSIyIiBoZWlnaHQ9IjU2IiBmaWxsPSIjODg4Ii8+PHJlY3QgeD0iNTAiIHk9Ijc0IiB3aWR0aD0iMiIgaGVpZ2h0PSI0NCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjYwIiB5PSI1NiIgd2lkdGg9IjIiIGhlaWdodD0iODAiIGZpbGw9IiNhYWEiLz48cmVjdCB4PSI3MCIgeT0iODgiIHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjNDQ0Ii8+PHJlY3QgeD0iODAiIHk9IjYyIiB3aWR0aD0iMiIgaGVpZ2h0PSI2OCIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjkwIiB5PSI3NiIgd2lkdGg9IjIiIGhlaWdodD0iNDAiIGZpbGw9IiM3NzciLz48cmVjdCB4PSIxMDAiIHk9IjUwIiB3aWR0aD0iMiIgaGVpZ2h0PSI5MiIgZmlsbD0iI2JiYiIvPjxyZWN0IHg9IjExMCIgeT0iOTAiIHdpZHRoPSIyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iMTIwIiB5PSI2OCIgd2lkdGg9IjIiIGhlaWdodD0iNTYiIGZpbGw9IiM4ODgiLz48cmVjdCB4PSIxMzAiIHk9IjU2IiB3aWR0aD0iMiIgaGVpZ2h0PSI4MCIgZmlsbD0iI2NjYyIvPjxyZWN0IHg9IjE0MCIgeT0iODIiIHdpZHRoPSIyIiBoZWlnaHQ9IjI4IiBmaWxsPSIjNTU1Ii8+PHJlY3QgeD0iMTUwIiB5PSI3NCIgd2lkdGg9IjIiIGhlaWdodD0iNDQiIGZpbGw9IiM3NzciLz48cmVjdCB4PSIxNjAiIHk9IjY0IiB3aWR0aD0iMiIgaGVpZ2h0PSI2NCIgZmlsbD0iIzk5OSIvPjwvc3ZnPg==",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iIzBhMGEwYSIvPjxyZWN0IHg9IjgwIiB5PSIyMTAiIHdpZHRoPSI0IiBoZWlnaHQ9IjkyIiBmaWxsPSIjNjY2Ii8+PHJlY3QgeD0iMTA2IiB5PSIxODAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE1MiIgZmlsbD0iIzg4OCIvPjxyZWN0IHg9IjEzMiIgeT0iMTk2IiB3aWR0aD0iNCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSIxNTgiIHk9IjE1MCIgd2lkdGg9IjQiIGhlaWdodD0iMjEyIiBmaWxsPSIjYWFhIi8+PHJlY3QgeD0iMTg0IiB5PSIyMzgiIHdpZHRoPSI0IiBoZWlnaHQ9IjM2IiBmaWxsPSIjNDQ0Ii8+PHJlY3QgeD0iMjEwIiB5PSIxNjYiIHdpZHRoPSI0IiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjIzNiIgeT0iMjAwIiB3aWR0aD0iNCIgaGVpZ2h0PSIxMTIiIGZpbGw9IiM3NzciLz48cmVjdCB4PSIyNjIiIHk9IjEzNCIgd2lkdGg9IjQiIGhlaWdodD0iMjQ0IiBmaWxsPSIjYmJiIi8+PHJlY3QgeD0iMjg4IiB5PSIyNDIiIHdpZHRoPSI0IiBoZWlnaHQ9IjI4IiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iMzE0IiB5PSIxODAiIHdpZHRoPSI0IiBoZWlnaHQ9IjE1MiIgZmlsbD0iIzg4OCIvPjxyZWN0IHg9IjM0MCIgeT0iMTUwIiB3aWR0aD0iNCIgaGVpZ2h0PSIyMTIiIGZpbGw9IiNjY2MiLz48cmVjdCB4PSIzNjYiIHk9IjIxOCIgd2lkdGg9IjQiIGhlaWdodD0iNzYiIGZpbGw9IiM1NTUiLz48cmVjdCB4PSIzOTIiIHk9IjE5NiIgd2lkdGg9IjQiIGhlaWdodD0iMTIwIiBmaWxsPSIjNzc3Ii8+PHJlY3QgeD0iNDE4IiB5PSIxNzIiIHdpZHRoPSI0IiBoZWlnaHQ9IjE2OCIgZmlsbD0iIzk5OSIvPjwvc3ZnPg==",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ],
+  "categories": ["music", "entertainment", "utilities"]
+}

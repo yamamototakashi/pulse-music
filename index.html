@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <!--
+    pulse-music — 実験音響生成 PWA
+    音楽ではなく「音響システム / 知覚実験 / データを聴く装置」
+  -->
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="pulse">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="description" content="Experimental sound generation system — data-driven perceptual apparatus">
+
+  <!-- PWA マニフェスト -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- iOS ホーム画面アイコン（SVG フォールバック用にインライン data URI） -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgZmlsbD0iIzBhMGEwYSIvPjxyZWN0IHg9IjMwIiB5PSI4MCIgd2lkdGg9IjIiIGhlaWdodD0iMjAiIGZpbGw9IiM2NjYiLz48cmVjdCB4PSIzOCIgeT0iNzAiIHdpZHRoPSIyIiBoZWlnaHQ9IjQwIiBmaWxsPSIjODg4Ii8+PHJlY3QgeD0iNDYiIHk9Ijc1IiB3aWR0aD0iMiIgaGVpZ2h0PSIzMCIgZmlsbD0iIzU1NSIvPjxyZWN0IHg9IjU0IiB5PSI2MCIgd2lkdGg9IjIiIGhlaWdodD0iNjAiIGZpbGw9IiNhYWEiLz48cmVjdCB4PSI2MiIgeT0iODUiIHdpZHRoPSIyIiBoZWlnaHQ9IjEwIiBmaWxsPSIjNDQ0Ii8+PHJlY3QgeD0iNzAiIHk9IjY1IiB3aWR0aD0iMiIgaGVpZ2h0PSI1MCIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9Ijc4IiB5PSI3OCIgd2lkdGg9IjIiIGhlaWdodD0iMjQiIGZpbGw9IiM3NzciLz48cmVjdCB4PSI4NiIgeT0iNTUiIHdpZHRoPSIyIiBoZWlnaHQ9IjcwIiBmaWxsPSIjYmJiIi8+PHJlY3QgeD0iOTQiIHk9Ijg4IiB3aWR0aD0iMiIgaGVpZ2h0PSI0IiBmaWxsPSIjMzMzIi8+PHJlY3QgeD0iMTAyIiB5PSI3MCIgd2lkdGg9IjIiIGhlaWdodD0iNDAiIGZpbGw9IiM4ODgiLz48cmVjdCB4PSIxMTAiIHk9IjYwIiB3aWR0aD0iMiIgaGVpZ2h0PSI2MCIgZmlsbD0iI2NjYyIvPjxyZWN0IHg9IjExOCIgeT0iODIiIHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjNTU1Ii8+PHJlY3QgeD0iMTI2IiB5PSI3NSIgd2lkdGg9IjIiIGhlaWdodD0iMzAiIGZpbGw9IiM3NzciLz48cmVjdCB4PSIxMzQiIHk9IjY4IiB3aWR0aD0iMiIgaGVpZ2h0PSI0NCIgZmlsbD0iIzk5OSIvPjxyZWN0IHg9IjE0MiIgeT0iODQiIHdpZHRoPSIyIiBoZWlnaHQ9IjEyIiBmaWxsPSIjNDQ0Ii8+PHJlY3QgeD0iMTUwIiB5PSI3OCIgd2lkdGg9IjIiIGhlaWdodD0iMjQiIGZpbGw9IiM2NjYiLz48L3N2Zz4=">
+
+  <!-- スタイルシート -->
+  <link rel="stylesheet" href="styles.css">
+
+  <title>pulse — experimental sound system</title>
+</head>
+<body>
+  <div class="app-container">
+
+    <!-- ヘッダー -->
+    <header class="header">
+      <h1>pulse</h1>
+      <span class="version">v1.0 — exp. sound sys.</span>
+    </header>
+
+    <!-- 音量警告 -->
+    <div class="warning">
+      ⚠ VOLUME WARNING — ヘッドフォン使用時は音量に注意してください
+    </div>
+
+    <!-- ビジュアライザ -->
+    <div class="visualizer-container">
+      <canvas id="visualizer-canvas"></canvas>
+    </div>
+
+    <!-- 情報表示パネル -->
+    <div class="info-panel">
+      <div class="info-row">
+        <span class="info-label">State</span>
+        <span class="info-value state-value" id="info-state">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Density</span>
+        <span class="info-value" id="info-density">---</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Freq</span>
+        <span class="info-value" id="info-freq">---</span>
+      </div>
+      <div class="info-row seed-display">
+        <span class="info-label">Seed</span>
+        <span class="info-value" id="info-seed">---</span>
+      </div>
+    </div>
+
+    <!-- Start / Stop -->
+    <div class="btn-row">
+      <button class="btn btn-start" id="btn-start">START</button>
+    </div>
+
+    <!-- コントロール -->
+    <div class="controls-section">
+
+      <!-- メインパラメータ -->
+      <div class="control-group">
+        <div class="control-group-title">Parameters</div>
+
+        <div class="slider-row">
+          <span class="slider-label">Volume</span>
+          <input type="range" class="slider-input" id="slider-volume"
+                 min="0" max="1" step="0.01" value="0.15">
+          <span class="slider-value" id="value-volume">15%</span>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-label">Density</span>
+          <input type="range" class="slider-input" id="slider-density"
+                 min="0" max="1" step="0.01" value="0.5">
+          <span class="slider-value" id="value-density">50%</span>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-label">Brightness</span>
+          <input type="range" class="slider-input" id="slider-brightness"
+                 min="0" max="1" step="0.01" value="0.5">
+          <span class="slider-value" id="value-brightness">50%</span>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-label">Noise</span>
+          <input type="range" class="slider-input" id="slider-noise"
+                 min="0" max="1" step="0.01" value="0.3">
+          <span class="slider-value" id="value-noise">30%</span>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-label">Glitch</span>
+          <input type="range" class="slider-input" id="slider-glitch"
+                 min="0" max="1" step="0.01" value="0.2">
+          <span class="slider-value" id="value-glitch">20%</span>
+        </div>
+
+        <div class="slider-row">
+          <span class="slider-label">Speed</span>
+          <input type="range" class="slider-input" id="slider-speed"
+                 min="0.1" max="3.0" step="0.1" value="1.0">
+          <span class="slider-value" id="value-speed">1.0x</span>
+        </div>
+      </div>
+
+      <!-- 状態制御ボタン -->
+      <div class="control-group">
+        <div class="control-group-title">State Control</div>
+        <div class="btn-row">
+          <button class="btn" id="btn-freeze">FREEZE</button>
+          <button class="btn active" id="btn-auto-evolve">AUTO: ON</button>
+        </div>
+      </div>
+
+      <!-- シード管理 -->
+      <div class="control-group">
+        <div class="control-group-title">Seed</div>
+        <div class="btn-row">
+          <button class="btn" id="btn-new-seed">NEW SEED</button>
+          <button class="btn" id="btn-export-seed">EXPORT</button>
+          <button class="btn" id="btn-import-seed">IMPORT</button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- エラー表示 -->
+    <div class="error-display" id="error-display"></div>
+
+    <!-- フッター -->
+    <footer class="footer">
+      pulse — experimental sound generation system<br>
+      data-driven perceptual apparatus
+    </footer>
+
+  </div>
+
+  <!-- アプリケーションスクリプト（ES Modules） -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>
